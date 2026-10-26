@@ -1,0 +1,48 @@
+schema_version = "1.4"
+artifacts = ["/app/output/clock.json", "/app/output/cascade.json", "/app/output/influence.json", "/app/output/mitigation.json", "/app/output/audit.json", "/app/output/engine.py"]
+
+[task]
+name = "afterquery/incident-cascade-inference"
+version = "1.0.0"
+description = "Infer censored multivariate incident cascades from asynchronous reliability logs, differentiate the active constrained fit, and choose an exact failover-aware remediation set."
+keywords = ["point-processes", "reliability", "hawkes-processes", "censoring", "active-set-sensitivity", "robust-remediation"]
+
+[[task.authors]]
+name = "James Balamuta"
+email = "jamesbalutatre@gmail.com"
+
+[metadata]
+author_name = "James Balamuta"
+author_email = "jamesbalutatre@gmail.com"
+author_organization = "Independent Researcher"
+author_profile = "https://www.researchgate.net/profile/James-Balamuta"
+conflicts_of_interest = "None"
+domain = "mathematical-sciences"
+field = "statistics"
+subfield = "Censored multivariate point processes and reliability inference"
+category = "Science"
+subcategory = "Statistics & Machine Learning"
+tags = ["event-streams", "robust-clock-alignment", "self-exciting-processes", "observation-gaps", "kkt-sensitivity", "failover-optimization"]
+expert_time_estimate_hours = 120
+relevant_experience = "Advanced statistical event-stream modeling involving robust time alignment, censored multivariate point processes, constrained likelihood estimation, active-set differentiation and robust reliability optimization."
+difficulty_explanation = "The synthetic data mimic realistic distributed reliability telemetry. Difficulty comes from coupled regime changes: robust clock alignment precedes gap-aware event-history construction; nonnegative cascade parameters create active constraints that alter the influence equations; and the remediation decision is non-monotone because hardening attenuates cascades while failover increases load elsewhere. Hidden cases change dimensions, gap patterns, active sets and scenario structure."
+solution_explanation = "The reference robustly aligns logger clocks, constructs target-window-reset exponential history features and exposure integrals, fits one nonnegative convex cascade likelihood per target, differentiates only the free coordinates of the active optimum, and exhaustively minimizes worst-scenario expected cascade size over remediation sets satisfying cost and team constraints."
+verification_explanation = "The checker shares the stated model equations but uses different numerical solvers for the two main fitted stages: SciPy Huber least squares for clocks and L-BFGS-B for cascade parameters versus IRLS and projected Newton in the reference. Public cross-implementation discrepancies are roughly 2e-7 for clock offsets, below 1e-7 for cascade coefficients, below 2e-8 for influence coordinates and about 1e-8 for the remediation objective, far inside the published bands. Ordering, gap, worker, zero-direction, projected-op and larger hidden-instance perturbations are also tested."
+
+[agent]
+timeout_sec = 10800.0
+
+[verifier]
+timeout_sec = 7200.0
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 2400.0
+cpus = 8
+memory_mb = 4096
+storage_mb = 10240
+gpus = 0

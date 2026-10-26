@@ -1,0 +1,1 @@
+{"agent_uid":10001,"capabilities":"none","descendant_cleanup":"uid-wide","engine_copy_mode":"0444 root-owned","memory_limit_bytes":1610612736,"output_limit_bytes":16777216,"process_limit":64,"verifier_files":"root-only","status":"pass"}
